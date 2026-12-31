@@ -62,7 +62,7 @@ function Yonaguni:RebuildPixelUpdateNeeds()
     end
     for unit, category in pairs({ target = "目标", focus = "焦点", mouseover = "鼠标",
         boss1 = "首领1", boss2 = "首领2", boss3 = "首领3", boss4 = "首领4", boss5 = "首领5" }) do
-        needs.identity[unit] = Any(category, { "单位", "可攻击", "可协助", "存活" })
+        needs.identity[unit] = Any(category, { "单位", "可攻击", "可协助", "存活", "仇恨值" })
             or (unit == "target" and fields["目标的目标单位"] ~= nil)
         needs.casts[unit] = Any(category, { "施法技能", "施法(倒计时)", "施法(正计时)",
             "施法可打断", "引导", "引导可打断" })

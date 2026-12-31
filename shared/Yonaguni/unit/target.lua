@@ -243,6 +243,9 @@ local function RefreshUnitIdentityPixels(self, unit)
         target.targetUnit = self:GetUnitIdentityPixelIfExists("targettarget")
         self:UpdateStateBlock("目标", "的目标单位")
     end
+    if unit == "target" then
+        self:UpdateStateBlock("目标", "仇恨值")
+    end
     self:UpdateStateBlock(category, "可攻击")
     self:UpdateStateBlock(category, "可协助")
     self:UpdateStateBlock(category, "存活")

@@ -102,7 +102,7 @@ internal static class ClassStateCatalog
         ]),
         (CategoryTarget,
         [
-            "单位", "的目标单位", "可攻击", "可协助", "存活", "生物类型", "驱散类型", "生命值", "当前生命值", "最大生命值", "治疗预估", "治疗吸收", "能量值", "距离", "施法技能", "NPCID", "施法(倒计时)", "施法(正计时)", "施法可打断", "引导", "引导可打断"
+            "单位", "的目标单位", "可攻击", "可协助", "存活", "生物类型", "驱散类型", "生命值", "当前生命值", "最大生命值", "治疗预估", "治疗吸收", "能量值", "距离", "仇恨值", "施法技能", "NPCID", "施法(倒计时)", "施法(正计时)", "施法可打断", "引导", "引导可打断"
         ]),
         (CategoryFocus,
         [
@@ -434,6 +434,7 @@ internal static class ClassStateCatalog
         ["生物类型"] = "creatureType",
         ["驱散类型"] = "dispelType",
         ["距离"] = "distance",
+        ["仇恨值"] = "threat",
         ["NPCID"] = "npcId",
         ["施法可打断"] = "castInterruptible",
         ["引导可打断"] = "channelInterruptible",

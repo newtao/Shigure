@@ -14,6 +14,7 @@ local UnitHealth = UnitHealth
 local UnitHealthMax = UnitHealthMax
 local UnitGetIncomingHeals = UnitGetIncomingHeals
 local UnitGetTotalHealAbsorbs = UnitGetTotalHealAbsorbs
+local UnitThreatSituation = UnitThreatSituation
 local pcall = pcall
 local type = type
 local pairs = pairs
@@ -210,6 +211,12 @@ local function CreateUnitStateGetters(unit, cache, opts)
     if opts and opts.hasTargetOfTarget then
         getters["的目标单位"] = function() return GetSafeChannel(cache.targetUnit) end
     end
+    if opts and opts.hasThreat then
+        -- 与姓名板仇恨值同义：0 未坦克 / 1 仇恨高但未坦克 / 2 坦克但仇恨不稳 / 3 稳定坦克，无仇恨记录按 0。
+        getters["仇恨值"] = function()
+            return (Yonaguni:ReadUnitValue(unit, "threat", UnitThreatSituation, "player", unit) or 0) / 255
+        end
+    end
     return getters
 end
 
@@ -353,7 +360,7 @@ local stateBlockGetters = {
         ["爆发药水开关"] = function(self) return GetConfigPixel(self, "potion") end,
         ["延迟"] = function(self) return GetConfigPixel(self, "delay") end,
     },
-    ["目标"] = CreateUnitStateGetters("target", target, { hasUnitIndex = true, hasTargetOfTarget = true }),
+    ["目标"] = CreateUnitStateGetters("target", target, { hasUnitIndex = true, hasTargetOfTarget = true, hasThreat = true }),
     ["焦点"] = CreateUnitStateGetters("focus", focus, { hasUnitIndex = true }),
     ["鼠标"] = CreateUnitStateGetters("mouseover", mouseover, { hasUnitIndex = true }),
     ["宠物"] = CreateUnitStateGetters("pet", pet, { hasExists = true, hasCombatIdentity = false }),

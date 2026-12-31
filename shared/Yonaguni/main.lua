@@ -324,6 +324,7 @@ local STATE_FIELD_ORDER = {
         { en = "healAbsorbs", zh = "治疗吸收" },
         { en = "power", zh = "能量值" },
         { en = "distance", zh = "距离" },
+        { en = "threat", zh = "仇恨值" },
         { en = "castSpell", zh = "施法技能" },
         { en = "npcId", zh = "NPCID" },
         { en = "castRemaining", zh = "施法(倒计时)" },

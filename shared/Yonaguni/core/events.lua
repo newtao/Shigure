@@ -761,6 +761,9 @@ function Yonaguni:UNIT_THREAT_SITUATION_UPDATE(_, unitTarget)
     if unitTarget == "player" or NAMEPLATE_UNIT_SET[unitTarget] then
         self:RefreshNameplatePixels()
     end
+    if unitTarget == "player" or unitTarget == "target" then
+        self:UpdateStateBlock("目标", "仇恨值")
+    end
 end
 
 function Yonaguni:RefreshShapeshiftAndMountStates()
